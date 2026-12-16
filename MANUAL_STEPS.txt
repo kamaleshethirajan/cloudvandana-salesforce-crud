@@ -1,0 +1,22 @@
+ONLY THESE ITEMS REQUIRE YOUR MANUAL ACTION
+
+1. Sign in to your Salesforce Developer Org.
+2. Create/configure the External Client App in Salesforce Setup.
+3. Enable OAuth and Authorization Code flow (response_type=code). Do NOT use Implicit flow.
+4. Callback URL: http://localhost:5000/auth/callback
+5. Add api and refresh_token/offline_access scopes; allow your user to authorize.
+6. Copy Consumer Key and Consumer Secret into local .env:
+   SALESFORCE_CLIENT_ID=your Consumer Key
+   SALESFORCE_CLIENT_SECRET=your Consumer Secret
+   Never send credentials in chat or commit .env.
+7. Set MOCK_MODE=false.
+8. Run npm run install:all once.
+9. Run npm start in project root.
+10. In another terminal: cd frontend, then npm run dev.
+11. Open http://localhost:5173; click Connect Salesforce; sign in and Allow.
+12. Confirm Salesforce connected; test CRUD on Account, Opportunity, Lead, Contact and Case using test records.
+13. Deploy; add environment variables in hosting dashboard; change callback URL in Salesforce to deployed https callback.
+14. Push code to GitHub; ensure .env is not committed.
+15. Send deployed app link, Git repository link and updated resume to careers@cloudvandana.com.
+
+If Salesforce says unsupported_response_type, the External Client App has not enabled Authorization Code flow or the change has not been saved/applied. Recheck the flow setting. Always initiate login via http://localhost:5000/auth/login.
